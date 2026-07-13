@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinni Kitchen — Fresh • Tasty • Pure Veg</title>
+<meta name="description" content="Vinni Kitchen — 100% Pure Vegetarian fast food in Sector 35D, Chandigarh. Fresh burgers, pizzas, momos, wraps, shakes and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#90EE90;
+  --brand-soft:#DFF7DA;
+  --brand-softer:#F1FBEE;
+  --dark:#1F5B34;
+  --dark-2:#123D21;
+  --beige:#F8F1E3;
+  --white:#FFFFFF;
+  --ink:#233626;
+  --ink-soft:#5D6C57;
+  --shadow-sm:0 2px 12px rgba(31,91,52,0.08);
+  --shadow-md:0 14px 34px rgba(31,91,52,0.14);
+  --shadow-lg:0 26px 60px rgba(31,91,52,0.2);
+  --radius-lg:26px;
+  --radius-md:18px;
+  --radius-sm:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Montserrat', sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Poppins', sans-serif;color:var(--dark-2);line-height:1.15;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+ul{list-style:none;}
+.container{max-width:1200px;margin:0 auto;padding:0 28px;}
+button{font-family:inherit;}
+:focus-visible{outline:3px solid var(--dark);outline-offset:2px;}
+
+/* ---------- Veg Stamp ---------- */
+.veg-stamp{
+  width:32px;height:32px;border:2.2px solid var(--dark);border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;background:var(--white);flex-shrink:0;
+}
+.veg-stamp::after{content:"";width:15px;height:15px;border-radius:50%;background:var(--brand);}
+.veg-stamp.sm{width:22px;height:22px;border-width:1.8px;border-radius:5px;}
+.veg-stamp.sm::after{width:9px;height:9px;}
+.veg-stamp.lg{width:54px;height:54px;border-width:3px;border-radius:12px;}
+.veg-stamp.lg::after{width:25px;height:25px;}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- Wave divider ---------- */
+.wave{display:block;width:100%;line-height:0;}
+.wave svg{width:100%;height:70px;display:block;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:100px;
+  font-weight:700;font-size:14.5px;font-family:'Poppins',sans-serif;letter-spacing:.2px;
+  cursor:pointer;border:none;transition:transform .22s ease, box-shadow .22s ease, background .22s ease;white-space:nowrap;
+}
+.btn-primary{background:var(--dark);color:var(--white);box-shadow:0 12px 26px rgba(31,91,52,0.3);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(31,91,52,0.38);background:var(--dark-2);}
+.btn-outline{background:var(--white);color:var(--dark);border:2px solid var(--brand);}
+.btn-outline:hover{background:var(--brand);transform:translateY(-3px);}
+.btn-sm{padding:10px 20px;font-size:13px;}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(14px);border-bottom:1px solid rgba(31,91,52,0.08);transition:box-shadow .3s ease, padding .3s ease;
+}
+.navbar.scrolled{box-shadow:0 4px 24px rgba(31,91,52,0.1);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1200px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:800;font-size:21px;color:var(--dark-2);}
+.nav-links{display:flex;gap:32px;font-weight:600;font-size:14.5px;color:var(--dark-2);}
+.nav-links a{position:relative;padding:4px 0;}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--brand);transition:width .25s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:12px;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.burger span{width:24px;height:2.4px;background:var(--dark-2);border-radius:2px;}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:150px 0 0;
+  background:linear-gradient(180deg, var(--brand-softer) 0%, var(--brand-soft) 55%, var(--white) 100%);
+  position:relative;overflow:hidden;
+}
+.hero-inner{padding-bottom:80px;}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:54px;align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--dark);
+  padding:9px 18px;border-radius:100px;font-weight:700;font-size:12.5px;letter-spacing:.6px;
+  text-transform:uppercase;margin-bottom:20px;box-shadow:var(--shadow-sm);
+}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin-bottom:18px;}
+.hero h1 em{font-style:normal;color:var(--dark);position:relative;}
+.hero-desc{font-size:16.5px;color:var(--ink-soft);max-width:500px;margin-bottom:32px;line-height:1.75;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap;}
+.hero-stat b{display:block;font-family:'Poppins',sans-serif;font-size:24px;color:var(--dark-2);font-weight:800;}
+.hero-stat span{font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+
+.hero-visual{position:relative;height:480px;}
+.hv-tile{
+  position:absolute;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  animation:float 6s ease-in-out infinite;
+}
+.hv-tile .emoji{filter:drop-shadow(0 10px 14px rgba(0,0,0,0.15));}
+.hv-1{width:250px;height:300px;top:0;right:10px;background:linear-gradient(155deg,#FFF2D6,#F7CE7A);z-index:2;}
+.hv-1 .emoji{font-size:130px;}
+.hv-2{width:190px;height:190px;bottom:20px;left:0;background:linear-gradient(155deg,var(--brand-soft),var(--brand));border-radius:50%;animation-delay:1s;z-index:1;}
+.hv-2 .emoji{font-size:88px;}
+.hv-3{width:150px;height:190px;bottom:100px;right:0;background:linear-gradient(155deg,#fff,var(--brand-softer));z-index:3;animation-delay:2s;}
+.hv-3 .emoji{font-size:78px;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.hv-badge{
+  position:absolute;top:20px;left:10px;z-index:4;background:var(--white);border-radius:16px;
+  padding:13px 16px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px;
+  animation:float 6s ease-in-out infinite;animation-delay:.5s;
+}
+.hv-badge b{display:block;font-size:12.5px;color:var(--dark-2);font-weight:800;font-family:'Poppins',sans-serif;}
+.hv-badge small{font-size:10.5px;color:var(--ink-soft);font-weight:600;}
+
+/* ---------- Section shared ---------- */
+.section-pad{padding:96px 0;}
+.section-head{max-width:660px;margin:0 auto 52px;text-align:center;}
+.section-head .eyebrow{background:var(--brand-soft);color:var(--dark);box-shadow:none;}
+.section-head h2{font-size:clamp(28px,3.6vw,42px);margin:10px 0 14px;font-weight:800;}
+.section-head p{color:var(--ink-soft);font-size:15.5px;line-height:1.7;}
+.beige-bg{background:var(--beige);}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;}
+.about-visual{position:relative;}
+.about-card{
+  border-radius:var(--radius-lg);background:linear-gradient(160deg,var(--dark),var(--dark-2));
+  height:400px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);position:relative;
+}
+.about-card .emoji{font-size:160px;filter:drop-shadow(0 16px 20px rgba(0,0,0,0.25));}
+.about-float{
+  position:absolute;bottom:-22px;right:-20px;background:var(--white);border-radius:18px;
+  padding:18px 20px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;
+}
+.about-float b{font-family:'Poppins',sans-serif;font-size:24px;color:var(--dark);display:block;}
+.about-float span{font-size:11.5px;color:var(--ink-soft);font-weight:600;}
+.about-text h2{font-size:clamp(26px,3.2vw,36px);margin:14px 0 16px;font-weight:800;}
+.about-text p{color:var(--ink-soft);font-size:15.5px;line-height:1.8;margin-bottom:24px;}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.about-point{display:flex;gap:12px;align-items:flex-start;background:var(--brand-softer);padding:16px;border-radius:16px;}
+.point-ico{width:38px;height:38px;border-radius:10px;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;box-shadow:var(--shadow-sm);}
+.about-point b{display:block;font-size:14px;color:var(--dark-2);margin-bottom:2px;font-family:'Poppins',sans-serif;}
+.about-point p{font-size:12.5px;color:var(--ink-soft);margin:0;}
+
+/* ---------- Menu ---------- */
+.menu-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:44px;}
+.tab{
+  padding:10px 18px;border-radius:100px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;
+  background:var(--white);color:var(--ink-soft);cursor:pointer;border:1.5px solid var(--brand-soft);
+  transition:all .2s ease;
+}
+.tab.active,.tab:hover{background:var(--dark);color:var(--white);border-color:var(--dark);}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.food-card{
+  background:var(--white);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);
+  transition:transform .3s ease, box-shadow .3s ease;border:1px solid rgba(31,91,52,0.06);
+}
+.food-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);}
+.food-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;}
+.food-thumb .veg-stamp{position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.9);}
+.food-cat-tag{
+  position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.9);padding:4px 10px;border-radius:100px;
+  font-size:10px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.4px;
+}
+.food-body{padding:16px 16px 18px;}
+.food-body h4{font-size:15.5px;margin-bottom:4px;color:var(--dark-2);font-weight:700;}
+.food-body p{font-size:12px;color:var(--ink-soft);margin-bottom:12px;line-height:1.5;min-height:32px;}
+.food-foot{display:flex;align-items:center;justify-content:space-between;}
+.price{font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:var(--dark);}
+.add-btn{
+  display:flex;align-items:center;gap:5px;padding:8px 14px;border-radius:100px;background:var(--brand-soft);
+  color:var(--dark-2);border:none;cursor:pointer;font-weight:700;font-size:11.5px;font-family:'Poppins',sans-serif;
+  transition:background .2s ease, transform .2s ease;
+}
+.add-btn:hover{background:var(--dark);color:var(--white);transform:scale(1.05);}
+.menu-more{text-align:center;margin-top:46px;}
+.hidden-card{display:none;}
+
+/* ---------- Why choose us ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.why-card{
+  background:var(--white);border:1px solid var(--brand-soft);border-radius:var(--radius-md);padding:30px 24px;
+  transition:transform .3s ease, box-shadow .3s ease;box-shadow:var(--shadow-sm);
+}
+.why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+.why-ico{width:54px;height:54px;border-radius:14px;background:var(--brand);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;}
+.why-card h4{font-size:16.5px;margin-bottom:8px;font-weight:700;}
+.why-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;}
+
+/* ---------- Testimonials ---------- */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.test-card{background:var(--white);border-radius:var(--radius-md);padding:28px 24px;box-shadow:var(--shadow-sm);transition:transform .3s ease, box-shadow .3s ease;border:1px solid rgba(31,91,52,0.06);}
+.test-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+.stars{color:#F0B429;font-size:14px;margin-bottom:12px;letter-spacing:2px;}
+.test-card p{font-size:14px;color:var(--ink-soft);line-height:1.75;margin-bottom:20px;}
+.test-user{display:flex;align-items:center;gap:12px;}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--brand-soft);color:var(--dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;font-family:'Poppins',sans-serif;}
+.test-user b{display:block;font-size:13.5px;color:var(--dark-2);font-family:'Poppins',sans-serif;}
+.test-user span{font-size:11.5px;color:var(--ink-soft);}
+
+/* ---------- Gallery ---------- */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:16px;}
+.g-item{
+  border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  position:relative;cursor:pointer;transition:transform .3s ease;
+}
+.g-item:hover{transform:scale(0.97);}
+.g-item .emoji{font-size:48px;transition:transform .4s ease;}
+.g-item:hover .emoji{transform:scale(1.15) rotate(-4deg);}
+.g-item span.label{
+  position:absolute;bottom:0;left:0;right:0;padding:10px 12px 8px;font-size:11px;font-weight:700;
+  color:var(--white);background:linear-gradient(0deg,rgba(18,61,33,0.75),transparent);font-family:'Poppins',sans-serif;
+  opacity:0;transition:opacity .3s ease;
+}
+.g-item:hover span.label{opacity:1;}
+.g-big{grid-column:span 2;grid-row:span 2;}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:46px;}
+.contact-info{background:var(--dark);color:var(--white);border-radius:var(--radius-lg);padding:42px 36px;}
+.contact-info h3{color:var(--white);font-size:24px;margin-bottom:8px;font-weight:800;}
+.contact-info>p{color:rgba(255,255,255,0.75);font-size:14px;margin-bottom:28px;line-height:1.6;}
+.contact-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+.contact-row .ico{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.contact-row b{display:block;font-size:14px;margin-bottom:2px;font-family:'Poppins',sans-serif;}
+.contact-row span{font-size:13px;color:rgba(255,255,255,0.7);}
+.person-card{margin-top:26px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,0.1);display:flex;align-items:center;gap:12px;}
+.person-card .avatar{background:var(--white);color:var(--dark);width:44px;height:44px;font-size:14px;}
+.person-card b{display:block;font-size:14px;font-family:'Poppins',sans-serif;}
+.person-card span{font-size:11.5px;color:rgba(255,255,255,0.7);}
+.map-mini{margin-top:24px;border-radius:14px;overflow:hidden;height:130px;position:relative;background:linear-gradient(160deg,#2C6E42,var(--dark-2));display:flex;align-items:center;justify-content:center;}
+.map-mini span{font-size:12px;color:rgba(255,255,255,0.75);text-align:center;padding:0 20px;}
+
+.contact-form-card{background:var(--white);border-radius:var(--radius-lg);padding:42px 38px;box-shadow:var(--shadow-md);border:1px solid var(--brand-soft);}
+.contact-form-card h3{font-size:22px;margin-bottom:6px;font-weight:800;}
+.contact-form-card>p{color:var(--ink-soft);font-size:14px;margin-bottom:26px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:12.5px;font-weight:700;color:var(--dark-2);font-family:'Poppins',sans-serif;}
+.field input, .field textarea{
+  border:1.6px solid var(--brand-soft);border-radius:12px;padding:13px 15px;font-family:'Montserrat',sans-serif;
+  font-size:13.5px;color:var(--ink);background:var(--brand-softer);transition:border-color .2s ease, background .2s ease;resize:none;
+}
+.field input:focus, .field textarea:focus{outline:none;border-color:var(--dark);background:var(--white);}
+.form-full{margin-bottom:22px;}
+.form-msg{margin-top:14px;font-size:13px;font-weight:600;color:var(--dark);display:none;}
+
+/* ---------- Footer ---------- */
+footer{background:var(--dark-2);color:rgba(255,255,255,0.75);padding:64px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:38px;margin-bottom:46px;}
+.footer-logo{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:800;font-size:21px;color:var(--white);margin-bottom:14px;}
+.footer-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,0.6);max-width:270px;margin-bottom:16px;}
+footer h5{color:var(--white);font-size:13.5px;margin-bottom:16px;letter-spacing:.4px;text-transform:uppercase;font-family:'Poppins',sans-serif;}
+.footer-links{display:grid;gap:10px;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.65);transition:color .2s ease;}
+.footer-links a:hover{color:var(--brand);}
+.hours-list{display:grid;gap:9px;font-size:12.5px;color:rgba(255,255,255,0.65);}
+.hours-list div{display:flex;justify-content:space-between;gap:10px;}
+.hours-list b{color:rgba(255,255,255,0.9);font-weight:600;}
+.social-row{display:flex;gap:10px;margin-top:4px;}
+.social-ico{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--white);transition:background .2s ease, transform .2s ease;}
+.social-ico:hover{background:var(--brand);color:var(--dark-2);transform:translateY(-3px);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(255,255,255,0.5);}
+
+/* ---------- Sticky mobile order bar ---------- */
+.sticky-order{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--white);padding:14px 20px;box-shadow:0 -6px 24px rgba(0,0,0,0.1);align-items:center;justify-content:space-between;gap:14px;}
+
+@media (max-width:1000px){
+  .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+  .hero-visual{height:360px;margin-top:10px;}
+  .menu-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .test-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .burger{display:flex;}
+  .nav-cta .btn-outline{display:none;}
+  body{padding-bottom:76px;}
+  .sticky-order{display:flex;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media (max-width:560px){
+  .menu-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .g-big{grid-column:span 2;grid-row:span 1;}
+  .footer-grid{grid-template-columns:1fr;gap:30px;}
+  .hero{padding:126px 0 0;}
+  .food-thumb{height:115px;font-size:48px;}
+  .about-points{grid-template-columns:1fr;}
+  .contact-info,.contact-form-card{padding:30px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="logo"><span class="veg-stamp sm"></span> Vinni Kitchen</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#menu" class="btn btn-outline btn-sm">View Menu</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Order Now</a>
+    </div>
+    <button class="burger" aria-label="Toggle menu" onclick="const n=document.querySelector('.nav-links');n.style.display=n.style.display==='flex'?'none':'flex';n.style.flexDirection='column';n.style.position='absolute';n.style.top='100%';n.style.left='0';n.style.right='0';n.style.background='#fff';n.style.padding='20px 28px';n.style.gap='16px';n.style.boxShadow='0 12px 24px rgba(0,0,0,0.08)';">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-grid">
+      <div class="hero-copy reveal in">
+        <div class="eyebrow">🌿 100% Pure Vegetarian Fast Food</div>
+        <h1>Welcome to Vinni Kitchen – Delicious <em>Pure Vegetarian</em> Fast Food</h1>
+        <p class="hero-desc">Made with fresh ingredients, prepared in a hygienic kitchen, and served fast — Vinni Kitchen brings you burgers, pizzas, momos, wraps, shakes and more, all 100% vegetarian.</p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn btn-primary">View Menu</a>
+          <a href="#contact" class="btn btn-outline">🛵 Order Now</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>12+</b><span>Menu Categories</span></div>
+          <div class="hero-stat"><b>1,200+</b><span>Happy Customers</span></div>
+          <div class="hero-stat"><b>4.8★</b><span>Average Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal in">
+        <div class="hv-badge"><span style="font-size:24px;">⭐</span><div><b>4.8/5 Rating</b><small>1,200+ reviews</small></div></div>
+        <div class="hv-tile hv-1"><span class="emoji">🍔</span></div>
+        <div class="hv-tile hv-2"><span class="emoji">🥤</span></div>
+        <div class="hv-tile hv-3"><span class="emoji">🍕</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,32 C240,70 480,0 720,20 C960,40 1200,70 1440,30 L1440,70 L0,70 Z" fill="#ffffff"></path></svg>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about section-pad" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <span class="emoji">🥗</span>
+        <div class="about-float"><div class="veg-stamp lg"></div><div><b>100%</b><span>Vegetarian Kitchen</span></div></div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">About Us</div>
+      <h2>Fresh, hygienic, affordable vegetarian fast food — done right.</h2>
+      <p>Vinni Kitchen is your neighbourhood destination for fast food that doesn't cut corners. Every dish is made with fresh, quality ingredients in a clean and hygienic kitchen, served quickly, and priced fairly — because great vegetarian food should be easy to enjoy every day.</p>
+      <div class="about-points">
+        <div class="about-point"><div class="point-ico">🌿</div><div><b>Quality Ingredients</b><p>Fresh produce, sourced daily</p></div></div>
+        <div class="about-point"><div class="point-ico">😋</div><div><b>Great Taste</b><p>Recipes tuned for flavour</p></div></div>
+        <div class="about-point"><div class="point-ico">🧼</div><div><b>Hygienic Kitchen</b><p>Clean prep, every single time</p></div></div>
+        <div class="about-point"><div class="point-ico">🤝</div><div><b>Great Service</b><p>Friendly staff, fast turnaround</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu section-pad beige-bg" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Menu</div>
+      <h2>Something delicious in every category</h2>
+      <p>Browse burgers, wraps, pizzas, momos, pasta, shakes, coffee and more — all 100% vegetarian.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <div class="tab active" data-cat="all">All</div>
+      <div class="tab" data-cat="burgers">Burgers</div>
+      <div class="tab" data-cat="sandwiches">Sandwiches</div>
+      <div class="tab" data-cat="wraps">Wraps</div>
+      <div class="tab" data-cat="pizzas">Pizzas</div>
+      <div class="tab" data-cat="momos">Momos</div>
+      <div class="tab" data-cat="fries">Fries</div>
+      <div class="tab" data-cat="pasta">Pasta</div>
+      <div class="tab" data-cat="noodles">Noodles</div>
+      <div class="tab" data-cat="shakes">Shakes</div>
+      <div class="tab" data-cat="coffee">Cold Coffee</div>
+      <div class="tab" data-cat="juices">Fresh Juices</div>
+      <div class="tab" data-cat="drinks">Soft Drinks</div>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <!-- Burgers -->
+      <div class="food-card" data-cat="burgers"><div class="food-thumb" style="background:linear-gradient(160deg,#FFF2D6,#F7CE7A);"><span class="food-cat-tag">Burgers</span>🍔<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Vinni Special Burger</h4><p>Grilled veg patty, cheese, house sauce</p><div class="food-foot"><span class="price">₹99</span><button class="add-btn">+ Add</button></div></div></div>
+      <div class="food-card" data-cat="burgers"><div class="food-thumb" style="background:linear-gradient(160deg,#FDE7C7,#F2B14F);"><span class="food-cat-tag">Burgers</span>🍔<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Paneer Tikka Burger</h4><p>Spiced paneer patty with mint mayo</p><div class="food-foot"><span class="price">₹119</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Sandwiches -->
+      <div class="food-card" data-cat="sandwiches"><div class="food-thumb" style="background:linear-gradient(160deg,#DFF7DA,#90EE90);"><span class="food-cat-tag">Sandwich</span>🥪<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Grilled Veg Sandwich</h4><p>Loaded veggies, cheese, herb butter</p><div class="food-foot"><span class="price">₹89</span><button class="add-btn">+ Add</button></div></div></div>
+      <div class="food-card" data-cat="sandwiches"><div class="food-thumb" style="background:linear-gradient(160deg,#E9F7E4,#BEE7AC);"><span class="food-cat-tag">Sandwich</span>🥪<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Club Sandwich</h4><p>Triple-layer, fresh veg & cheese</p><div class="food-foot"><span class="price">₹109</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Wraps -->
+      <div class="food-card" data-cat="wraps"><div class="food-thumb" style="background:linear-gradient(160deg,#E4F1DA,#B9DE9C);"><span class="food-cat-tag">Wrap</span>🌯<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Paneer Tikka Wrap</h4><p>Spiced paneer, mint chutney, veggies</p><div class="food-foot"><span class="price">₹119</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Pizzas -->
+      <div class="food-card" data-cat="pizzas"><div class="food-thumb" style="background:linear-gradient(160deg,#FBD8C7,#F4A340);"><span class="food-cat-tag">Pizza</span>🍕<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Farmhouse Pizza</h4><p>Loaded veggies, mozzarella, herb crust</p><div class="food-foot"><span class="price">₹179</span><button class="add-btn">+ Add</button></div></div></div>
+      <div class="food-card" data-cat="pizzas"><div class="food-thumb" style="background:linear-gradient(160deg,#FCE3CE,#F0A85E);"><span class="food-cat-tag">Pizza</span>🍕<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Paneer Makhani Pizza</h4><p>Creamy makhani base, spiced paneer</p><div class="food-foot"><span class="price">₹199</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Momos -->
+      <div class="food-card" data-cat="momos"><div class="food-thumb" style="background:linear-gradient(160deg,#E4F1DA,#8BC53F);"><span class="food-cat-tag">Momos</span>🥟<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Steamed Veg Momos</h4><p>Handmade dumplings, spicy chutney</p><div class="food-foot"><span class="price">₹89</span><button class="add-btn">+ Add</button></div></div></div>
+      <div class="food-card" data-cat="momos"><div class="food-thumb" style="background:linear-gradient(160deg,#F6E7C9,#E6B15A);"><span class="food-cat-tag">Momos</span>🥟<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Fried Momos</h4><p>Crispy fried, tossed in chilli sauce</p><div class="food-foot"><span class="price">₹99</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Fries -->
+      <div class="food-card" data-cat="fries"><div class="food-thumb" style="background:linear-gradient(160deg,#FCE9C6,#F4A340);"><span class="food-cat-tag">Fries</span>🍟<span class="veg-stamp sm"></span></div><div class="food-body"><h4>Peri Peri Fries</h4><p>Crispy fries tossed in peri peri spice</p><div class="food-foot"><span class="price">₹79</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Pasta -->
+      <div class="food-card" data-cat="pasta"><div class="food-thumb" style="background:linear-gradient(160deg,#FBD8C7,#EC8B5E);"><span class="food-cat-tag">Pasta</span>🍝</div><div class="food-body"><h4>Creamy Alfredo Pasta</h4><p>Rich white sauce, garden vegetables</p><div class="food-foot"><span class="price">₹149</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Noodles -->
+      <div class="food-card" data-cat="noodles"><div class="food-thumb" style="background:linear-gradient(160deg,#FDEEDB,#E8A85B);"><span class="food-cat-tag">Noodles</span>🍜</div><div class="food-body"><h4>Veg Hakka Noodles</h4><p>Wok-tossed noodles, fresh veggies</p><div class="food-foot"><span class="price">₹129</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Shakes -->
+      <div class="food-card" data-cat="shakes"><div class="food-thumb" style="background:linear-gradient(160deg,#F1E4F5,#D6A9E8);"><span class="food-cat-tag">Shake</span>🥤</div><div class="food-body"><h4>Oreo Choco Shake</h4><p>Thick shake blended with real Oreo</p><div class="food-foot"><span class="price">₹99</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Coffee -->
+      <div class="food-card" data-cat="coffee"><div class="food-thumb" style="background:linear-gradient(160deg,#E7D6C4,#B98A5F);"><span class="food-cat-tag">Coffee</span>☕</div><div class="food-body"><h4>Cold Coffee</h4><p>Rich, chilled, topped with cream</p><div class="food-foot"><span class="price">₹89</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Juices -->
+      <div class="food-card" data-cat="juices"><div class="food-thumb" style="background:linear-gradient(160deg,#FDEEDB,#F7C873);"><span class="food-cat-tag">Juice</span>🍹</div><div class="food-body"><h4>Fresh Mango Cooler</h4><p>Seasonal mango, chilled and refreshing</p><div class="food-foot"><span class="price">₹69</span><button class="add-btn">+ Add</button></div></div></div>
+      <!-- Drinks -->
+      <div class="food-card" data-cat="drinks"><div class="food-thumb" style="background:linear-gradient(160deg,#DFF7DA,#90EE90);"><span class="food-cat-tag">Drinks</span>🥤</div><div class="food-body"><h4>Soft Drink (Chilled)</h4><p>Your favourite fizzy classics</p><div class="food-foot"><span class="price">₹49</span><button class="add-btn">+ Add</button></div></div></div>
+    </div>
+    <div class="menu-more reveal"><a href="#contact" class="btn btn-outline">See Full Menu</a></div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="why section-pad" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2>Six reasons regulars keep coming back</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-ico">🥦</div><h4>100% Pure Vegetarian</h4><p>A fully vegetarian kitchen — trusted and consistent.</p></div>
+      <div class="why-card reveal"><div class="why-ico">🌿</div><h4>Fresh Ingredients</h4><p>Sourced daily for crisp, vibrant flavour.</p></div>
+      <div class="why-card reveal"><div class="why-ico">🧼</div><h4>Hygienic Kitchen</h4><p>Clean prep and food-safe handling, always.</p></div>
+      <div class="why-card reveal"><div class="why-ico">⚡</div><h4>Fast Service</h4><p>Quick without ever cutting corners.</p></div>
+      <div class="why-card reveal"><div class="why-ico">💰</div><h4>Affordable Prices</h4><p>Honest pricing on every single item.</p></div>
+      <div class="why-card reveal"><div class="why-ico">😋</div><h4>Great Taste</h4><p>Recipes built for flavour first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials section-pad beige-bg" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Customer Reviews</div>
+      <h2>What our regulars are saying</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal"><div class="stars">★★★★★</div><p>The paneer wrap is my go-to lunch order. Always fresh, always fast, and fairly priced.</p><div class="test-user"><div class="avatar">RK</div><div><b>Rohit Kapoor</b><span>Sector 35, Chandigarh</span></div></div></div>
+      <div class="test-card reveal"><div class="stars">★★★★★</div><p>Finally a pure veg fast food spot that doesn't feel like a compromise. The momos are excellent.</p><div class="test-user"><div class="avatar">SM</div><div><b>Simran Mehta</b><span>Sector 34, Chandigarh</span></div></div></div>
+      <div class="test-card reveal"><div class="stars">★★★★☆</div><p>Clean kitchen, friendly staff, and the farmhouse pizza is loaded with veggies. Kids love it.</p><div class="test-user"><div class="avatar">AV</div><div><b>Amanpreet Virk</b><span>Panchkula</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery section-pad" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Gallery</div>
+      <h2>A taste of Vinni Kitchen</h2>
+      <p>Food, drinks, our space, and the customers who keep coming back.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-item g-big" style="background:linear-gradient(160deg,#FFF2D6,#F7CE7A);"><span class="emoji">🍔</span><span class="label">Vinni Special Burger</span></div>
+      <div class="g-item" style="background:linear-gradient(160deg,#FBD8C7,#F4A340);"><span class="emoji">🍕</span><span class="label">Farmhouse Pizza</span></div>
+      <div class="g-item" style="background:linear-gradient(160deg,#E4F1DA,#8BC53F);"><span class="emoji">🥟</span><span class="label">Steamed Momos</span></div>
+      <div class="g-item" style="background:linear-gradient(160deg,#F1E4F5,#D6A9E8);"><span class="emoji">🥤</span><span class="label">Choco Shake</span></div>
+      <div class="g-item" style="background:linear-gradient(160deg,#E7D6C4,#B98A5F);"><span class="emoji">☕</span><span class="label">Cold Coffee</span></div>
+      <div class="g-item" style="background:linear-gradient(160deg,#DFF7DA,#90EE90);"><span class="emoji">🏠</span><span class="label">Our Booth, Sector 35D</span></div>
+      <div class="g-item" style="background:linear-gradient(160deg,#FDEEDB,#F7C873);"><span class="emoji">🍹</span><span class="label">Mango Cooler</span></div>
+      <div class="g-item g-big" style="background:linear-gradient(160deg,var(--dark),var(--dark-2));"><span class="emoji" style="filter:none;">😊</span><span class="label">Happy Customers</span></div>
+      <div class="g-item" style="background:linear-gradient(160deg,#FDE7C7,#F2B14F);"><span class="emoji">🍝</span><span class="label">Alfredo Pasta</span></div>
+      <div class="g-item" style="background:linear-gradient(160deg,#E9F7E4,#BEE7AC);"><span class="emoji">🥪</span><span class="label">Club Sandwich</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact section-pad beige-bg" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <h3>Get in Touch</h3>
+      <p>Walk in, call ahead, or send us a message — we're ready when you are.</p>
+      <div class="contact-row"><div class="ico">📍</div><div><b>Address</b><span>Booth No. 208, Sector 35D, Chandigarh</span></div></div>
+      <div class="contact-row"><div class="ico">📞</div><div><b>Call Us</b><span>Contact Navdeep Saluja for orders & queries</span></div></div>
+      <div class="contact-row"><div class="ico">🕒</div><div><b>Hours</b><span>Open Daily · 11:00 AM – 11:00 PM</span></div></div>
+      <div class="person-card"><div class="avatar">NS</div><div><b>Navdeep Saluja</b><span>Owner / Contact Person</span></div></div>
+      <div class="map-mini"><span>📍 Map placeholder — Vinni Kitchen, Booth No. 208, Sector 35D, Chandigarh</span></div>
+    </div>
+    <div class="contact-form-card reveal">
+      <h3>Send Us a Message</h3>
+      <p>Have a question or feedback? Fill out the form and we'll get back to you.</p>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="field"><label for="cf-name">Name</label><input id="cf-name" type="text" placeholder="Your full name" required></div>
+          <div class="field"><label for="cf-phone">Phone</label><input id="cf-phone" type="tel" placeholder="Your phone number" required></div>
+        </div>
+        <div class="field form-full"><label for="cf-email">Email</label><input id="cf-email" type="email" placeholder="you@example.com" required></div>
+        <div class="field form-full"><label for="cf-msg">Message</label><textarea id="cf-msg" rows="4" placeholder="Tell us what's on your mind..." required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message</button>
+        <p class="form-msg" id="formMsg">✅ Thanks! Your message has been noted — we'll be in touch shortly.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="veg-stamp sm"></span> Vinni Kitchen</div>
+        <p>Fresh, tasty, 100% vegetarian fast food — served with care in Sector 35D, Chandigarh.</p>
+        <div class="social-row">
+          <a href="#" class="social-ico" aria-label="Facebook">f</a>
+          <a href="#" class="social-ico" aria-label="Instagram">ig</a>
+          <a href="#" class="social-ico" aria-label="WhatsApp">wa</a>
+        </div>
+      </div>
+      <div><h5>Quick Links</h5><ul class="footer-links"><li><a href="#about">About Us</a></li><li><a href="#menu">Our Menu</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h5>Menu</h5><ul class="footer-links"><li><a href="#menu">Burgers & Pizzas</a></li><li><a href="#menu">Wraps & Momos</a></li><li><a href="#menu">Shakes & Coffee</a></li></ul></div>
+      <div>
+        <h5>Business Hours</h5>
+        <div class="hours-list">
+          <div><span>Mon – Fri</span><b>11:00 AM – 11:00 PM</b></div>
+          <div><span>Sat – Sun</span><b>11:00 AM – 11:30 PM</b></div>
+        </div>
+        <h5 style="margin-top:22px;">Contact</h5>
+        <div class="hours-list"><div>Booth No. 208, Sector 35D, Chandigarh</div><div>Contact: Navdeep Saluja</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vinni Kitchen. All rights reserved.</span>
+      <span>Fresh • Tasty • Pure Veg</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= STICKY MOBILE ORDER BAR ================= -->
+<div class="sticky-order">
+  <div><b style="display:block;font-size:14px;color:var(--dark-2);font-family:'Poppins',sans-serif;">Vinni Kitchen</b><span style="font-size:11.5px;color:var(--ink-soft);">Sector 35D, Chandigarh</span></div>
+  <a href="#contact" class="btn btn-primary btn-sm">Order Now</a>
+</div>
+
+<script>
+// Navbar shadow on scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Menu category filter
+const tabs = document.querySelectorAll('.tab');
+const cards = document.querySelectorAll('#menuGrid .food-card');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat = tab.dataset.cat;
+    cards.forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  });
+});
+
+// Add to cart micro-feedback
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const original = btn.textContent;
+    btn.textContent = '✓ Added';
+    setTimeout(() => { btn.textContent = original; }, 1200);
+  });
+});
+
+// Contact form (front-end only)
+const form = document.getElementById('contactForm');
+const formMsg = document.getElementById('formMsg');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  formMsg.style.display = 'block';
+  form.reset();
+});
+
+// Close mobile nav on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth <= 1000) document.querySelector('.nav-links').style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
